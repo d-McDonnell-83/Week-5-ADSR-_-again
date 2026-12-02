@@ -32,8 +32,8 @@
 
             let now = someContext.currentTime;
 
-            gain.gain.linearRampToValueAtTime(0.25, now + 0.01); //attack
-            gain.gain.linearRampToValueAtTime(0.10, now + 0.01 + 0.2)
+            gain.gain.linearRampToValueAtTime(0.25, now + (duration*0.01)); //attack
+            gain.gain.linearRampToValueAtTime(0.10, now + (duration*0.2)) // decay
             gain.gain.linearRampToValueAtTime(0, now + duration); //release
 
             osc1.start();
@@ -49,6 +49,7 @@
         
         
         const midiPitches = [60, 62, 63, 67, 69, 72];
+        
         const randomPitch = function() {
     // Pick a random MIDI note number from the midiPitches array
     let randoMidiNote = midiPitches[Math.floor(Math.random() * midiPitches.length)];
@@ -66,7 +67,7 @@
         const result = randomPitch();
         
 
-        document.querySelector("#Play").onclick = () => playNote(myCtx, randomPitch(), 2);
+        document.querySelector("#Play").onclick = () => playNote(myCtx, randomPitch(), 0.125);
         document.getElementById("output-box").textContent = result;
     
        

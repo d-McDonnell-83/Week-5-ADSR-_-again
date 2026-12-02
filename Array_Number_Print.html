@@ -1,0 +1,23 @@
+<!DocType html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta neam=""viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Selector</title>
+
+</head>
+<button id="pickButton">Pick Random Note</button>
+<div id="result">Click the button to start!</div>
+
+<script>
+    const midiPitches = [60, 62, 63, 67, 69, 72];
+
+    const randomPitch = function()
+    {
+        let randomMidiNote = midiPitches[Math.floor(Math.random() * midiPitches.length)];
+
+        let newFreq = 400 * 2 ** ((randomMidiNote))
+    }
+</script>
+
+</html>
